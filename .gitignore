@@ -1,0 +1,41 @@
+# ============================================================
+#  Instaladores (código fuente privado, no se sube a GitHub)
+# ============================================================
+# Solo se publican los ejecutables ya compilados en instalador/dist/
+/instalador/src/
+/instalador/Cargo.toml
+/instalador/Cargo.lock
+/instalador/build.rs
+/instalador/build.sh
+/instalador/build.ps1
+/instalador/BUILD.md
+/instalador/.cargo/
+/instalador/target/
+
+# Los ejecutables finales SÍ se incluyen en el repositorio
+!/instalador/dist/
+!/instalador/dist/**
+
+# ============================================================
+#  Archivos temporales y del sistema
+# ============================================================
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+
+# ============================================================
+#  Compilados / cachés locales
+# ============================================================
+*.pdb
+*.o
+*.obj
+*.dSYM/
+.vscode/
+.idea/

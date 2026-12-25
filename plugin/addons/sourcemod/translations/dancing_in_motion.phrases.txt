@@ -1,0 +1,799 @@
+"Phrases"
+{
+	"SCOPE_DETECTED"
+	{
+		"en"			"[Emotes] You cannot use emotes while scoping"
+		"es"			"[Emotes] No puedes usar esto mientras usas la mirilla del arma!"
+	}
+	"NO_DANCES_ACCESS_FLAG"
+	{
+		"en"			"[Emotes] You do not have access to use dances"
+		"es"			"[Emotes] No tienes acceso a usar dances!!"
+	}
+	"NO_EMOTES_ACCESS_FLAG"
+	{
+		"en"			"[Emotes] You do not have access to use emotes"
+		"es"			"[Emotes] No tienes acceso a usar emotes!!"
+	}
+	"MUST_BE_ALIVE"
+	{
+		"en"			"[Emotes] You must be alive to use emotes"
+		"es"			"[Emotes] Debes estar vivo para usar eso!"
+	}
+
+	"STAY_ON_GROUND"
+	{
+		"en"			"[Emotes] You must be on the ground to use emotes"
+		"es"			"[Emotes] Debes estar en el suelo para usar eso!"
+	}
+
+	"COOLDOWN_EMOTES"
+	{
+		"en"			"[Emotes] Is on cooldown"
+		"es"			"[Emotes] Está enfriándose!"
+	}
+
+	"AMIN_1_INVALID"
+	{
+		"en"			"[Emotes] Argument 1 is invalid!!!"
+		"es"			"[Emotes] El Argumento 1 es inválido"
+	}
+
+	"CANNOT_USE_NOW"
+	{
+		"en"			"[Emotes] You cannot use emotes right now"
+		"es"			"[Emotes] No puedes usar eso ahora mismo!"
+	}
+
+	"INVALID_EMOTE_ID"
+	{
+		"en"			"[Emotes] Invalid Emote ID, Should be between (1-121)"
+		"es"			"[Emotes] Emote ID inválida, Debe estar entre (1-121)"
+	}
+
+	"RANDOM_EMOTE"
+	{
+		"en"			"Random Emote"
+		"es"			"Emote Aleatorio"
+	}
+
+	"RANDOM_DANCE"
+	{
+		"en"			"Random Dance"
+		"es"			"Baile Aleatorio"
+	}
+
+	"EMOTES_LIST"
+	{
+		"en"			"Emotes List"
+		"es"			"Lista de Emotes"
+	}
+
+	"DANCES_LIST"
+	{
+		"en"			"Dances List"
+		"es"			"Lista de Bailes"
+	}
+
+	"EMOTE_PLAYER"
+	{
+		"en"			"Emote Player"
+		"es"			"Reproductor de Emotes"
+	}
+
+	"SELECT_EMOTE"
+	{
+		"en"			"Select Emote"
+		"es"			"Seleccionar Emote"
+	}
+
+	"TITLE_MAIM_MENU"
+	{
+		"en"			"Emotes & Dances\n(Requires Custom Content)"
+		"es"			"Emotes y Bailes\n(Requiere Contenido Personalizado)"
+	}
+
+	"TITLE_EMOTES_MENU"
+	{
+		"en"			"Emotes"
+		"es"			"Emotes"
+	}
+
+	"TITLE_DANCES_MENU"
+	{
+		"en"			"Dances"
+		"es"			"Bailes"
+	}
+
+	"Emote_Fonzie_Pistol"
+	{
+		"en"			"[1] Finger Guns"
+		"es"			"[1] Pistolas de Dedos"
+	}
+
+	"Emote_Bring_It_On"
+	{
+		"en"			"[2] Come To Me"
+		"es"			"[2] Ven A Mi"
+	}
+
+	"Emote_ThumbsDown"
+	{
+		"en"			"[3] Thumbs Down"
+		"es"			"[3] Pulgares Abajo"
+	}
+
+	"Emote_ThumbsUp"
+	{
+		"en"			"[4] Thumbs Up"
+		"es"			"[4] Pulgares Arriba"
+	}
+
+	"Emote_Celebration_Loop"
+	{
+		"en"			"[5] Celebration"
+		"es"			"[5] Celebración"
+	}
+
+	"Emote_BlowKiss"
+	{
+		"en"			"[6] Blow kiss"
+		"es"			"[6] Beso Aéreo"
+	}
+
+	"Emote_Calculated"
+	{
+		"en"			"[7] Calculated"
+		"es"			"[7] Calculado"
+	}
+
+	"Emote_Confused"
+	{
+		"en"			"[8] Confused"
+		"es"			"[8] Confundido"
+	}
+
+	"Emote_Chug"
+	{
+		"en"			"[9] Chug"
+		"es"			"[9] Resoplar"
+	}
+
+	"Emote_Cry"
+	{
+		"en"			"[10] Cry"
+		"es"			"[10] Llorar"
+	}
+
+	"Emote_DustingOffHands"
+	{
+		"en"			"[11] Band of the fort"
+		"es"			"[11] Desempolvarse las Manos"
+	}
+
+	"Emote_DustOffShoulders"
+	{
+		"en"			"[12] Shake It Up 2"
+		"es"			"[12] Muévelo 2"
+	}
+
+	"Emote_Facepalm"
+	{
+		"en"			"[13] Facepalm"
+		"es"			"[13] Palmada en la Cara"
+	}
+
+	"Emote_Fishing"
+	{
+		"en"			"[14] On the Hook"
+		"es"			"[14] En el Gancho"
+	}
+
+	"Emote_Flex"
+	{
+		"en"			"[15] Flex"
+		"es"			"[15] Flexionarse"
+	}
+
+	"Emote_golfclap"
+	{
+		"en"			"[16] Golf Clap"
+		"es"			"[16] Palmaditas"
+	}
+
+	"Emote_HandSignals"
+	{
+		"en"			"[17] Hand Signals"
+		"es"			"[17] Selales de Mano"
+	}
+
+	"Emote_HeelClick"
+	{
+		"en"			"[18] Click!"
+		"es"			"[18] Click!"
+	}
+
+	"Emote_Hotstuff"
+	{
+		"en"			"[19] Hot Stuff"
+		"es"			"[19] Cosas Calientes"
+	}
+
+	"Emote_IBreakYou"
+	{
+		"en"			"[20] Breaking Point"
+		"es"			"[20] Punto de Ruptura"
+	}
+
+	"Emote_IHeartYou"
+	{
+		"en"			"[21] True Love"
+		"es"			"[21] Amor Verdadero"
+	}
+
+	"Emote_Kung-Fu_Salute"
+	{
+		"en"			"[22] Kung-Fu Salute"
+		"es"			"[22] Saludo de Kung-Fu"
+	}
+
+	"Emote_Laugh"
+	{
+		"en"			"[23] Laugh"
+		"es"			"[23] Risa"
+	}
+
+	"Emote_Luchador"
+	{
+		"en"			"[24] Luchador"
+		"es"			"[24] Luchador"
+	}
+
+	"Emote_Make_It_Rain"
+	{
+		"en"			"[25] Make it Rain"
+		"es"			"[25] Haz que Llueva"
+	}
+
+	"Emote_NotToday"
+	{
+		"en"			"[26] No hoy"
+		"es"			"[26] Hoy No"
+	}
+
+	"Emote_RockPaperScissor_Paper"
+	{
+		"en"			"[27] Paper"
+		"es"			"[27] Papel"
+	}
+
+	"Emote_RockPaperScissor_Rock"
+	{
+		"en"			"[28] Rock"
+		"es"			"[28] Piedra"
+	}
+
+	"Emote_RockPaperScissor_Scissor"
+	{
+		"en"			"[29] Scissors"
+		"es"			"[29] Tijeras"
+	}
+
+	"Emote_Salt"
+	{
+		"en"			"[30] Salt"
+		"es"			"[30] Sal"
+	}
+
+	"Emote_Salute"
+	{
+		"en"			"[31] Salute"
+		"es"			"[31] Saludo"
+	}
+
+	"Emote_SmoothDrive"
+	{
+		"en"			"[32] Tidy"
+		"es"			"[32] Conducir Coche"
+	}
+	"Emote_Snap"
+	{
+		"en"			"[33] Snap"
+		"es"			"[33] Chasquido"
+	}
+
+	"Emote_StageBow"
+	{
+		"en"			"[34] Stage Bow"
+		"es"			"[34] Reverencia"
+	}
+
+	"Emote_Wave2"
+	{
+		"en"			"[35] Salute 2"
+		"es"			"[35] Saludo 2"
+	}
+
+	"Emote_Yeet"
+	{
+		"en"			"[36] Yeet"
+		"es"			"[36] Estúpido"
+	}
+
+	////////////////////////////////////////////
+
+	"DanceMoves"
+	{
+		"en"			"[37] Dance Moves"
+		"es"			"[37] Movimientos de Baile"
+	}
+
+	"Emote_Mask_Off_Intro"
+	{
+		"en"			"[38] Orange Justice"
+		"es"			"[38] Justicia Naranja"
+	}
+
+	"Emote_Zippy_Dance"
+	{
+		"en"			"[39] Rambunctious"
+		"es"			"[39] Bullicioso"
+	}
+
+	"ElectroShuffle"
+	{
+		"en"			"[40] Electro Shuffle"
+		"es"			"[40] Shuffle Electrónico"
+	}
+
+	"Emote_AerobicChamp"
+	{
+		"en"			"[41] Aerobic"
+		"es"			"[41] Aeróbico"
+	}
+
+	"Emote_Bendy"
+	{
+		"en"			"[42] Bendy"
+		"es"			"[42] Flexible"
+	}
+
+	"Emote_BandOfTheFort"
+	{
+		"en"			"[43] Best Mates"
+		"es"			"[43] Mejores Amigos"
+	}
+
+	"Emote_Boogie_Down_Intro"
+	{
+		"en"			"[44] Boogie"
+		"es"			"[44] Boogie"
+	}
+
+	"Emote_Capoeira"
+	{
+		"en"			"[45] Capoeira"
+		"es"			"[45] Capoeira"
+	}
+
+	"Emote_Charleston"
+	{
+		"en"			"[46] Flapper"
+		"es"			"[46] A la Moda"
+	}
+
+	"Emote_Chicken"
+	{
+		"en"			"[47] Chicken"
+		"es"			"[47] Pollo"
+	}
+
+	"Emote_Dance_NoBones"
+	{
+		"en"			"[48] Boneless"
+		"es"			"[48] Sin Huesos"
+	}
+
+	"Emote_Dance_Shoot"
+	{
+		"en"			"[49] Hype"
+		"es"			"[49] Bombo"
+	}
+
+	"Emote_Dance_SwipeIt"
+	{
+		"en"			"[50] Shake It Up"
+		"es"			"[50] Muévelo"
+	}
+
+	"Emote_Dance_Disco_T3"
+	{
+		"en"			"[51] Disco Fever"
+		"es"			"[51] Disco para Siempre"
+	}
+
+	"Emote_DG_Disco"
+	{
+		"en"			"[52] Disco Fever 2"
+		"es"			"[52] Disco para Siempre 2"
+	}
+
+	"Emote_Dance_Worm"
+	{
+		"en"			"[53] The Worm"
+		"es"			"[53] El Gusano"
+	}
+
+	"Emote_Dance_Loser"
+	{
+		"en"			"[54] Take The L"
+		"es"			"[54] Toma La L"
+	}
+
+	"Emote_Dance_Breakdance"
+	{
+		"en"			"[55] BreakDance"
+		"es"			"[55] BreakDance"
+	}
+
+	"Emote_Dance_Pump"
+	{
+		"en"			"[56] Pump"
+		"es"			"[56] Bomba"
+	}
+
+	"Emote_Dance_RideThePony"
+	{
+		"en"			"[57] Ride The Pony"
+		"es"			"[57] Monta Al Pony"
+	}
+
+	"Emote_Dab"
+	{
+		"en"			"[58] Dab"
+		"es"			"[58] Dab"
+	}
+
+	"Emote_EasternBloc_Start"
+	{
+		"en"			"[59] Eastern Bloc"
+		"es"			"[59] Bloque Oriental"
+	}
+
+	"Emote_FancyFeet"
+	{
+		"en"			"[60] Dream Feet"
+		"es"			"[60] Pies de Suelo"
+	}
+
+	"Emote_FlossDance"
+	{
+		"en"			"[61] Floss"
+		"es"			"[61] Hilo Dental"
+	}
+
+	"Emote_FlippnSexy"
+	{
+		"en"			"[62] Flippn"
+		"es"			"[62] Flippin Sexy"
+	}
+
+	"Emote_Fresh"
+	{
+		"en"			"[63] Fresh"
+		"es"			"[63] Fresco"
+	}
+
+	"Emote_GrooveJam"
+	{
+		"en"			"[64] Grefg"
+		"es"			"[64] Grefg"
+	}
+
+	"Emote_guitar"
+	{
+		"en"			"[65] Guitar"
+		"es"			"[65] Guitarra"
+	}
+
+	"Emote_Hillbilly_Shuffle_Intro"
+	{
+		"en"			"[66] Shuffle"
+		"es"			"[66] Shuffle"
+	}
+
+	"Emote_Hiphop_01"
+	{
+		"en"			"[67] Hip Hop"
+		"es"			"[67] Hip Hop"
+	}
+
+	"Emote_Hula_Start"
+	{
+		"en"			"[68] Hula Hop"
+		"es"			"[68] Hula Hop"
+	}
+
+	"Emote_InfiniDab_Intro"
+	{
+		"en"			"[69] Infinite Dab"
+		"es"			"[69] Dab Infinito"
+	}
+
+	"Emote_Intensity_Start"
+	{
+		"en"			"[70] Intensity"
+		"es"			"[70] Intensidad"
+	}
+
+	"Emote_IrishJig_Start"
+	{
+		"en"			"[71] Turkish Dabke"
+		"es"			"[71] Dabke Turco"
+	}
+
+	"Emote_KoreanEagle"
+	{
+		"en"			"[72] Eagle"
+		"es"			"[72] Águila"
+	}
+
+	"Emote_Kpop_02"
+	{
+		"en"			"[73] True Heart"
+		"es"			"[73] Corazón Verdadero"
+	}
+
+	"Emote_LivingLarge"
+	{
+		"en"			"[74] Living Large"
+		"es"			"[74] Viviendo a lo Grande"
+	}
+
+	"Emote_Maracas"
+	{
+		"en"			"[75] Maracas"
+		"es"			"[75] Maracas"
+	}
+
+	"Emote_PopLock"
+	{
+		"en"			"[76] Pop Lock"
+		"es"			"[76] Pop Lock"
+	}
+
+	"Emote_PopRock"
+	{
+		"en"			"[77] Star Power"
+		"es"			"[77] Poder Estelar"
+	}
+
+	"Emote_RobotDance"
+	{
+		"en"			"[78] Robot"
+		"es"			"[78] Robot"
+	}
+
+	"Emote_T-Rex"
+	{
+		"en"			"[79] T-Rex"
+		"es"			"[79] T-Rex"
+	}
+
+	"Emote_TechnoZombie"
+	{
+		"en"			"[80] Reanimated"
+		"es"			"[80] Reanimado"
+	}
+
+	"Emote_Twist"
+	{
+		"en"			"[81] Twist"
+		"es"			"[81] Twist"
+	}
+
+	"Emote_WarehouseDance_Start"
+	{
+		"en"			"[82] Ware House"
+		"es"			"[82] Almacén"
+	}
+
+	"Emote_Wiggle"
+	{
+		"en"			"[83] Wiggle"
+		"es"			"[83] Meneo"
+	}
+
+	"Emote_Youre_Awesome"
+	{
+		"en"			"[84] You're Awesome"
+		"es"			"[84] Eres Increíble"
+	}
+
+	////////////////////////////////////////////
+
+	"Emote_Smooth_Moves"
+	{
+		"en"			"[85] Smooth Moves"
+	}
+
+	"Emote_Friday13"
+	{
+		"en"			"[86] California Girls"
+	}
+
+	"Emote_Thanos_Twerk"
+	{
+		"en"			"[87] Thanos Twerk"
+	}
+
+	"Emote_Gangnam_Style"
+	{
+		"en"			"[88] Gangnam Style"
+	}
+
+	"Emote_InDaGhetto"
+	{
+		"en"			"[89] In Da Ghetto"
+	}
+
+	"Emote_BlindingLights"
+	{
+		"en"			"[90] Blinding Lights"
+	}
+
+	"Emote_Griddy"
+	{
+		"en"			"[91] Griddy"
+	}
+
+	"Emote_ILikeToMoveIt"
+	{
+		"en"			"[92] I Like To Move It"
+	}
+
+	"Emote_Macarena"
+	{
+		"en"			"[93] Macarena"
+	}
+
+	"Emote_NeverGonna"
+	{
+		"en"			"[94] Never Gonna"
+	}
+
+	"Emote_NinjaStyle"
+	{
+		"en"			"[95] Ninja Style"
+	}
+
+	"Emote_PumpkinDance"
+	{
+		"en"			"[96] Pumpkin Dance"
+	}
+
+	"Emote_PumpUpTheJam"
+	{
+		"en"			"[97] Pump Up The Jam"
+	}
+
+	"Emote_Renegade"
+	{
+		"en"			"[98] Renegade"
+	}
+
+	"Emote_RushinAround"
+	{
+		"en"			"[99] Rushin Around"
+	}
+
+	"Emote_SaySo"
+	{
+		"en"			"[100] Say So"
+	}
+
+	"Emote_Stuck"
+	{
+		"en"			"[101] Stuck"
+	}
+
+	"Emote_ToosieSlide"
+	{
+		"en"			"[102] Toosie Slide"
+	}
+
+	"Emote_AirShredder"
+	{
+		"en"			"[103] Air Shredder"
+	}
+
+	"Emote_Crossbounce"
+	{
+		"en"			"[104] Crossbounce"
+	}
+
+	"Emote_DistractionDance"
+	{
+		"en"			"[105] Distraction Dance"
+	}
+
+	"Emote_Headbanger"
+	{
+		"en"			"[106] Headbanger"
+	}
+
+	"Emote_HitchHiker"
+	{
+		"en"			"[107] Hitchhiker"
+	}
+
+	"Emote_ItsGoTime"
+	{
+		"en"			"[108] It's Go Time"
+	}
+
+	"Emote_KneeSlapper"
+	{
+		"en"			"[109] Knee Slapper"
+	}
+
+	"Emote_Showstopper"
+	{
+		"en"			"[110] Showstopper"
+	}
+
+	"Emote_Sprinkler"
+	{
+		"en"			"[111] Sprinkler"
+	}
+
+	"Emote_Gmod"
+	{
+		"en"			"[112] Garry's Mod"
+	}
+
+	"Emote_Cena"
+	{
+		"en"			"[113] U Can't C Me"
+	}
+
+	"Emote_Lebron"
+	{
+		"en"			"[114] The Silencer"
+	}
+
+	"Emote_ChickenDance"
+	{
+		"en"			"[115] Chicken Dance"
+	}
+
+	"Emote_Ghostbusters"
+	{
+		"en"			"[116] I Ain't Afraid"
+	}
+
+	"Emote_Martian"
+	{
+		"en"			"[117] Leave The Door Open"
+	}
+
+	"Emote_RememberMe_Intro"
+	{
+		"en"			"[118] Forget Me Not"
+	}
+
+	"Emote_Rollie"
+	{
+		"en"			"[119] Rollie"
+	}
+
+	"Emote_Scenario"
+	{
+		"en"			"[120] Scenario"
+	}
+
+	"Emote_Tpose"
+	{
+		"en"			"[121] T Pose"
+	}
+}
