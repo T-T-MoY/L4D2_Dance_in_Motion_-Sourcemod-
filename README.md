@@ -1,7 +1,7 @@
 # [L4D2] Dances in Motion — `dancing_in_motion`
 
 Plugin para **Left 4 Dead 2** que agrega bailes y emotes con animaciones de Fortnite en movimiento (`!dance`, `!emotes`, etc.).
-Incluye un **instalador gráfico unificado** (con pestañas separadas para SourceMod y para el plugin) y un **desinstalador único** para **Windows** y **Linux** (juego nativo o con **Proton**).
+Incluye un **instalador gráfico unificado** con un asistente de **5 pasos** (ruta, SourceMod + Admin, plugin, modelos y cómo disfrutar del mod) y un **desinstalador único** para **Windows** y **Linux** (juego nativo o con **Proton**).
 
 - **Plugin:** `dancing_in_motion.smx` (versión 1.0)
 - **Autor:** `[T-T]MoY`
@@ -21,7 +21,7 @@ Antes de iniciar el juego agrega **`-insecure`** en los parámetros de lanzamien
 > Con `-insecure` activo **no podrás conectarte a servidores de Valve**.
 > Si quieres desactivarlo, simplemente elimina `-insecure` de las opciones de lanzamiento.
 
-El instalador unificado muestra este aviso antes de instalar.
+El instalador unificado muestra este aviso en el paso final **Cómo disfrutar del mod**.
 
 ---
 
@@ -29,14 +29,15 @@ El instalador unificado muestra este aviso antes de instalar.
 
 ```text
 .
-├── addons/
-│   └── sourcemod/
-│       ├── plugins/dancing_in_motion.smx
-│       ├── scripting/dancing_in_motion.sp
-│       ├── scripting/include/ (autoexecconfig.inc, colors.inc)
-│       └── translations/dancing_in_motion.phrases.txt
-├── cfg/
-│   └── sourcemod/dancing_in_motion.cfg
+├── plugin/
+│   ├── addons/
+│   │   └── sourcemod/
+│   │       ├── plugins/dancing_in_motion.smx
+│   │       ├── scripting/dancing_in_motion.sp
+│   │       ├── scripting/include/ (autoexecconfig.inc, colors.inc)
+│   │       └── translations/dancing_in_motion.phrases.txt
+│   └── cfg/
+│       └── sourcemod/dancing_in_motion.cfg
 ├── emotes_models/
 │   └── models/player/dancing/ (dancing_models.mdl/.vvd/.dx90.vtx)
 ├── dependencia_sourcemod/
@@ -62,7 +63,7 @@ El instalador unificado muestra este aviso antes de instalar.
 ## Requisitos
 
 1. **Left 4 Dead 2** instalado desde Steam (Windows, Linux nativo o Linux con Proton).
-2. **MetaMod:Source**, **SourceMod 1.12.0 o superior** y **Left4DHooks** (`left4dhooks.smx` en `addons/sourcemod/plugins/`). El instalador unificado los instala desde la pestaña **SourceMod + Admin**.
+2. **MetaMod:Source**, **SourceMod 1.12.0 o superior** y **Left4DHooks** (`left4dhooks.smx` en `addons/sourcemod/plugins/`). El instalador unificado los instala en el paso **SourceMod + Admin** (opcional si ya los tienes instalados).
 3. Para el **instalador unificado**:
    - **Windows / Proton:** usa el paquete incluido en el ejecutable (`dependencia_sourcemod/`), **no requiere internet**.
    - **Linux nativo:** descarga SourceMod y MetaMod desde sus sitios oficiales (requiere internet).
@@ -77,14 +78,18 @@ Ejecuta:
 - **Windows:** `instalador/dist/Instalador_DancesInMotion.exe`
 - **Linux:** `instalador/dist/Instalador_DancesInMotion`
 
-El programa tiene una **ruta de Left 4 Dead 2 compartida** en la parte superior y **dos pestañas separadas** para que cada instalación se vea en su propia pantalla:
+El programa es un asistente de **5 pantallas** con **Atrás**, **Cancelar**, **Siguiente** y **Finalizar**:
+
+### Paso 1 — Ruta de Left 4 Dead 2
 
 1. Detecta automáticamente Steam y las rutas de Left 4 Dead 2 (incluye librerías de Steam adicionales, Flatpak y Snap en Linux). También puedes escribir la ruta o pulsar **Examinar...** o **Detectar automáticamente**.
-2. La ruta se comparte entre ambas pestañas; si la cambias, se vuelven a verificar las dos.
+2. La tarjeta de la ruta muestra un **✔ verde** si es válida o una **✘ roja** si falta el juego o la ruta no existe.
+3. Pulsa **Siguiente** cuando la ruta sea válida.
 
-### Pestaña 1 — SourceMod + Admin
+### Paso 2 — SourceMod + Admin (opcional si no lo tienes instalado)
 
-1. Verifica con **✔ verde** / **✘ rojo**:
+1. Si ya tienes SourceMod + MetaMod + Left4DHooks instalados, puedes omitir este paso con **Siguiente**.
+2. Verifica con **✔ verde** / **✘ rojo**:
    - Ruta de `left4dead2`.
    - Juego Left 4 Dead 2.
    - Plataforma detectada: **Windows / Proton** o **Linux nativo**.
@@ -92,13 +97,13 @@ El programa tiene una **ruta de Left 4 Dead 2 compartida** en la parte superior 
    - Versión de SourceMod.
    - **Steam ID obligatorio** y permisos de administrador.
    - Archivo `admins_simple.ini`.
-2. Pide tu **Steam ID**. Formatos aceptados:
+3. Pide tu **Steam ID**. Formatos aceptados:
    - `STEAM_0:0:12345678`
    - `STEAM_1:0:12345678`
    - `[U:1:24691356]`
    - SteamID64 de 17 dígitos (ej. `76561197984957085`)
-3. Si no sabes cuál es tu Steam ID, pulsa **Obtener mi Steam ID (SteamDB)**: se abrirá el navegador en **SteamDB Calculator** (`https://steamdb.info/calculator/`) para buscarla con tu perfil de Steam.
-4. Pulsa **Instalar SourceMod y admin**. El programa:
+4. Si no sabes cuál es tu Steam ID, pulsa **Obtener mi Steam ID (SteamDB)**: se abrirá el navegador en **SteamDB Calculator** (`https://steamdb.info/calculator/`) para buscarla con tu perfil de Steam.
+5. Pulsa **Instalar SourceMod y admin**. El programa:
    - **Windows / Proton:** extrae el paquete incluido (`dependencia_sourcemod/`) con **SourceMod 1.12.0.7207**, **MetaMod:Source** (si falta) y **Left4DHooks** (`left4dhooks.smx` con su gamedata/data). Funciona sin conexión.
    - **Linux nativo:** descarga e instala SourceMod y MetaMod desde sus sitios oficiales.
    - Agrega o actualiza tu Steam ID en `left4dead2/addons/sourcemod/configs/admins_simple.ini` con los permisos indicados (por defecto `99:z`, administrador total). Si el archivo ya existía, se conserva y se hace una copia de seguridad.
@@ -109,9 +114,7 @@ Ejemplo de línea generada en `admins_simple.ini`:
 "STEAM_0:0:12345678" "99:z"
 ```
 
-Reinicia el servidor o el mapa. Si ya estaba conectado al juego, puedes usar `sm_reloadadmins` en consola. Cuando termine, pasa a la pestaña **Plugin [L4D2] Dances in Motion**.
-
-### Pestaña 2 — Plugin [L4D2] Dances in Motion
+### Paso 3 — Plugin [L4D2] Dances in Motion
 
 1. Verifica con **✔ verde** / **✘ rojo**:
    - Ruta de Left 4 Dead 2.
@@ -128,10 +131,22 @@ Reinicia el servidor o el mapa. Si ya estaba conectado al juego, puedes usar `sm
    - `addons/sourcemod/translations/dancing_in_motion.phrases.txt`
    - `addons/sourcemod/scripting/dancing_in_motion.sp` y sus includes
    - `cfg/sourcemod/dancing_in_motion.cfg` (si ya existe, **no se sobrescribe** salvo que marques la opción)
-   - `models/player/dancing/dancing_models.mdl`, `.vvd` y `.dx90.vtx`
 4. Guarda copias de seguridad de los archivos reemplazados en `left4dead2/instalador_backups/` (opción activada por defecto).
 
-Reinicia el mapa o el servidor para cargar el plugin. Recuerda tener `-insecure` en las opciones de lanzamiento de Steam.
+### Paso 4 — Modelos del plugin
+
+1. **Sin estos modelos los bailes no se verán.** Los archivos están incrustados dentro del instalador (`3/3`), así que no hace falta buscar carpetas ni tener internet.
+2. Pulsa **Instalar modelos** para copiarlos a `left4dead2/`:
+   - `models/player/dancing/dancing_models.mdl`
+   - `models/player/dancing/dancing_models.vvd`
+   - `models/player/dancing/dancing_models.dx90.vtx`
+3. También guarda copia de seguridad de los modelos reemplazados en `instalador_backups/`.
+
+### Paso 5 — Cómo disfrutar del mod
+
+- Muestra los comandos principales (`!dance`, `!dances`, `!emote`, `!emotes`, `!stopdance`), el aviso de `-insecure` y el enlace a nuestro Discord:
+  **https://discord.gg/HdxhQmRBcK** — *Únete a nuestro Discord para compartir reportes y opiniones del mod*.
+- Pulsa **Finalizar** y reinicia el mapa o el servidor para cargar el plugin.
 
 ---
 
@@ -217,8 +232,8 @@ Si además quieres quitar todo SourceMod/MetaMod/Left4DHooks (esto afecta a cual
 
 ## Notas
 
-- El plugin compilado incluido corresponde al código fuente `addons/sourcemod/scripting/dancing_in_motion.sp`.
-- El instalador unificado reemplaza a los instaladores separados anteriores: comparte la ruta de `left4dead2` y separa en pestañas la instalación de SourceMod + admin y la del plugin.
+- El plugin compilado incluido corresponde al código fuente `plugin/addons/sourcemod/scripting/dancing_in_motion.sp`.
+- El instalador unificado reemplaza a los instaladores separados anteriores: es un asistente de 5 pasos (ruta, SourceMod + Admin, plugin, modelos y cómo disfrutar del mod) con los modelos y el paquete de SourceMod incluidos dentro del ejecutable.
 - La dependencia `dependencia_sourcemod/` se armó tomando como referencia los archivos por defecto de `sourcemod-1.12.0-git7265-windows`, copiando los existentes de la copia del juego (SourceMod 1.12.0.7207 + MetaMod:Source) y agregando `left4dhooks.smx` con su gamedata/data.
 - El desinstalador único pide confirmación antes de borrar y permite quitar solo el plugin o también SourceMod + MetaMod + Left4DHooks y las copias de seguridad.
 - Si quieres recompilar el plugin necesitas SourceMod 1.12+ y el include de Left4DHooks (`left4dhooks.inc`).

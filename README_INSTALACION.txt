@@ -15,12 +15,13 @@ Con -insecure activo NO podras conectarte a servidores de Valve.
 Si quieres desactivarlo, elimina -insecure de las opciones de lanzamiento.
 
 Paquete incluido:
-- addons/sourcemod/plugins/dancing_in_motion.smx: plugin compilado.
-- addons/sourcemod/scripting/dancing_in_motion.sp: codigo fuente actual.
-- addons/sourcemod/scripting/include/: dependencias para recompilar (autoexecconfig.inc y colors.inc).
-- addons/sourcemod/translations/dancing_in_motion.phrases.txt: frases (solo en/es).
-- cfg/sourcemod/dancing_in_motion.cfg: configuracion recomendada (clone_mode queda en 1).
+- plugin/addons/sourcemod/plugins/dancing_in_motion.smx: plugin compilado.
+- plugin/addons/sourcemod/scripting/dancing_in_motion.sp: codigo fuente actual.
+- plugin/addons/sourcemod/scripting/include/: dependencias para recompilar (autoexecconfig.inc y colors.inc).
+- plugin/addons/sourcemod/translations/dancing_in_motion.phrases.txt: frases (solo en/es).
+- plugin/cfg/sourcemod/dancing_in_motion.cfg: configuracion recomendada (clone_mode queda en 1).
 - emotes_models/models/player/dancing/: modelos del plugin (.mdl, .vvd, .dx90.vtx).
+  (Los modelos y el paquete de SourceMod tambien van incrustados dentro del instalador.)
 - dependencia_sourcemod/: SourceMod 1.12.0.7207 + MetaMod:Source + Left4DHooks, listo para copiar en left4dead2/.
 - instalador/dist/:
   - Instalador_DancesInMotion.exe   (Windows)
@@ -34,11 +35,16 @@ Ejecuta:
 - Windows: instalador/dist/Instalador_DancesInMotion.exe
 - Linux (nativo o con Proton): instalador/dist/Instalador_DancesInMotion
 
-El instalador unificado tiene una ruta de Left 4 Dead 2 compartida arriba y DOS PESTANAS
-separadas para que cada instalacion se vea en su propia pantalla:
+El instalador unificado es un asistente de 5 pantallas con botones Atras, Cancelar,
+Siguiente y Finalizar:
 
-PESTANA 1: SourceMod + Admin
+PANTALLA 1: Ruta de Left 4 Dead 2
 1) Detecta Steam y la ruta de Left 4 Dead 2 (o escribela / pulsa Examinar / Detectar).
+2) La tarjeta muestra un tick verde si la ruta es valida o una X roja si no lo es.
+3) Pulsa Siguiente.
+
+PANTALLA 2: SourceMod + Admin (opcional si no lo tienes instalado)
+1) Si ya tienes SourceMod + MetaMod + Left4DHooks, puedes omitir este paso con Siguiente.
 2) Verifica ruta, juego, plataforma, MetaMod, SourceMod y version.
 3) Escribe tu Steam ID (obligatorio): STEAM_0:X:Y, [U:1:N] o SteamID64.
    Si no lo sabes, pulsa "Obtener mi Steam ID (SteamDB)" para abrir SteamDB Calculator.
@@ -48,9 +54,9 @@ PESTANA 1: SourceMod + Admin
      Left4DHooks) SIN internet.
    - En Linux nativo descarga SourceMod/MetaMod desde los sitios oficiales (requiere internet).
    - Configura tu Steam ID en left4dead2/addons/sourcemod/configs/admins_simple.ini.
-5) Reinicia el servidor o el mapa y pasa a la pestana 2.
+5) Reinicia el servidor o el mapa y pulsa Siguiente.
 
-PESTANA 2: Plugin [L4D2] Dances in Motion
+PANTALLA 3: Plugin [L4D2] Dances in Motion
 1) Verifica con tick verde / X roja:
    - Ruta de left4dead2 y juego Left 4 Dead 2
    - Plataforma (Windows/Proton o Linux nativo)
@@ -59,12 +65,24 @@ PESTANA 2: Plugin [L4D2] Dances in Motion
    - Dependencia Left4DHooks (left4dhooks.smx en addons/sourcemod/plugins)
    - Archivos del plugin incluidos
 2) Cuando todas las verificaciones estan en verde se habilita "Instalar plugin".
-3) Se copian el plugin, traducciones, cfg (sin sobrescribir la configuracion existente
-   salvo que lo marques), scripting y modelos dentro de left4dead2.
-4) Las copias de seguridad de archivos reemplazados quedan en left4dead2/instalador_backups/.
+3) Se copian el plugin, traducciones, scripting y cfg dentro de left4dead2
+   (la configuracion existente no se sobrescribe salvo que lo marques).
+4) Pulsa Siguiente para instalar los modelos.
 
-Al terminar agrega -insecure en las opciones de lanzamiento de Steam (si aun no lo hiciste)
-y reinicia el mapa o el servidor.
+PANTALLA 4: Modelos del plugin
+1) SIN ESTOS MODELOS LOS BAILES NO SE VERAN.
+2) Los 3 modelos estan incrustados dentro del instalador, no requieren internet ni buscar carpetas.
+3) Pulsa "Instalar modelos" para copiar models/player/dancing/ dentro de left4dead2.
+4) Pulsa Siguiente.
+
+PANTALLA 5: Como disfrutar del mod
+- Muestra los comandos (!dance, !dances, !emote, !emotes, !stopdance), el aviso de -insecure
+  y el enlace a nuestro Discord para compartir reportes y opiniones del mod:
+  https://discord.gg/HdxhQmRBcK
+- Pulsa Finalizar, agrega -insecure en las opciones de lanzamiento de Steam (si aun no lo hiciste)
+  y reinicia el mapa o el servidor.
+
+Las copias de seguridad de archivos reemplazados quedan en left4dead2/instalador_backups/.
 
 DESINSTALADOR UNICO (BORRAR TODO EL MOD)
 ----------------------------------------
@@ -125,5 +143,5 @@ USO
 Notas:
 - En Linux con Proton, el instalador detecta binarios de Windows (engine.dll) y usa el
   paquete de Windows incluido en el instalador.
-- El instalador unificado reemplaza a los instaladores separados anteriores.
+- El instalador unificado reemplaza a los instaladores separados anteriores y usa un asistente de 5 pantallas; los modelos y el paquete de SourceMod van incrustados dentro del ejecutable.
 - El plugin compilado incluido corresponde al codigo fuente de este paquete.

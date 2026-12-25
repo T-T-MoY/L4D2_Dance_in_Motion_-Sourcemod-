@@ -1914,7 +1914,7 @@ Action DancesMenu(int client)
   Menu menu = new Menu(MenuHandlerDances);
   menu.SetTitle("Bailes");
   menu.AddItem("gangnam", "Gangnam Style");
-  menu.AddItem("heal", "Gangnam Style (para Xdr extract)");
+  menu.AddItem("heal", "Gangnam Style (by xdR)");
   menu.AddItem("more_dances", "Más bailes (experimental)");
   menu.ExitButton = true;
   menu.ExitBackButton = true;

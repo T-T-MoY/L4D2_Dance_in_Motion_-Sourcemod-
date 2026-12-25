@@ -11,6 +11,7 @@
 /instalador/BUILD.md
 /instalador/.cargo/
 /instalador/target/
+/instalador/
 
 # Los ejecutables finales SÍ se incluyen en el repositorio
 !/instalador/dist/
