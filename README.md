@@ -70,8 +70,10 @@ El instalador unificado muestra este aviso en el paso final **Cómo disfrutar de
 
 Descarga desde **GitHub Releases** (`https://github.com/T-T-MoY/L4D2_Dance_in_Motion_-Sourcemod-/releases`):
 
-- **Windows:** `Instalador_DancesInMotion.exe`
-- **Linux:** `Instalador_DancesInMotion`
+- **Windows:** `Instalador_DancesInMotion_Windows.exe`
+- **Linux:** `Instalador_DancesInMotion_Linux`
+
+> Ambos instaladores ya incluyen el plugin y los modelos; no necesitas descargar archivos adicionales. En Windows/Proton también va incluido SourceMod/MetaMod/Left4DHooks (sin internet); en Linux nativo se descargan automáticamente si faltan.
 
 El programa es un asistente de **5 pantallas** con **Atrás**, **Cancelar**, **Siguiente** y **Finalizar**:
 
@@ -190,8 +192,8 @@ Configuración principal: `cfg/sourcemod/dancing_in_motion.cfg`
 
 Descarga desde **GitHub Releases**:
 
-- **Windows:** `Desinstalador_DancesInMotion.exe`
-- **Linux:** `Desinstalador_DancesInMotion`
+- **Windows:** `Desinstalador_DancesInMotion_Windows.exe`
+- **Linux:** `Desinstalador_DancesInMotion_Linux`
 
 El programa:
 

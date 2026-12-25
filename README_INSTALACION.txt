@@ -24,10 +24,10 @@ Paquete incluido:
   (Los modelos y el paquete de SourceMod tambien van incrustados dentro del instalador.)
 - dependencia_sourcemod/: SourceMod 1.12.0.7207 + MetaMod:Source + Left4DHooks, listo para copiar en left4dead2/.
 - GitHub Releases:
-  - Instalador_DancesInMotion.exe   (Windows)
-  - Instalador_DancesInMotion       (Linux)
-  - Desinstalador_DancesInMotion.exe (Windows)
-  - Desinstalador_DancesInMotion    (Linux)
+  - Instalador_DancesInMotion_Windows.exe   (Windows .exe)
+  - Instalador_DancesInMotion_Linux         (Linux / Proton)
+  - Desinstalador_DancesInMotion_Windows.exe (Windows .exe)
+  - Desinstalador_DancesInMotion_Linux       (Linux / Proton)
   - Instalacion_Manual_DancesInMotion.zip (instalacion manual completa)
   https://github.com/T-T-MoY/L4D2_Dance_in_Motion_-Sourcemod-/releases
 
@@ -35,8 +35,10 @@ INSTALACION RECOMENDADA CON EL INSTALADOR UNIFICADO
 ---------------------------------------------------
 Descarga desde GitHub Releases:
 https://github.com/T-T-MoY/L4D2_Dance_in_Motion_-Sourcemod-/releases
-- Windows: Instalador_DancesInMotion.exe
-- Linux (nativo o con Proton): Instalador_DancesInMotion
+- Windows: Instalador_DancesInMotion_Windows.exe
+- Linux (nativo o con Proton): Instalador_DancesInMotion_Linux
+No necesitas descargar archivos adicionales: el instalador ya incluye el plugin y los modelos
+(y en Windows/Proton tambien SourceMod/MetaMod/Left4DHooks sin internet).
 
 El instalador unificado es un asistente de 5 pantallas con botones Atras, Cancelar,
 Siguiente y Finalizar:
@@ -90,8 +92,8 @@ Las copias de seguridad de archivos reemplazados quedan en left4dead2/instalador
 DESINSTALADOR UNICO (BORRAR TODO EL MOD)
 ----------------------------------------
 Descarga desde GitHub Releases:
-- Windows: Desinstalador_DancesInMotion.exe
-- Linux: Desinstalador_DancesInMotion
+- Windows: Desinstalador_DancesInMotion_Windows.exe
+- Linux: Desinstalador_DancesInMotion_Linux
 
 El desinstalador:
 1) Detecta o permite seleccionar la carpeta left4dead2.
