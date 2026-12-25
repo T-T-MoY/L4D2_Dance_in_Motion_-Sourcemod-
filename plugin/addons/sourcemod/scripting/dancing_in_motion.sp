@@ -159,6 +159,7 @@ static const char g_sExpDances[][3][64] =
   {"Emote_SmoothDrive", "none", "dropit"}
 };
 char g_sDebugPath[PLATFORM_MAX_PATH];
+bool g_bDebugLogReady;
 float g_fLastDebugTime[MAXPLAYERS + 1];
 bool g_bCloneInvalidLogged[MAXPLAYERS + 1];
 
@@ -244,13 +245,14 @@ RenderMode g_iSavedRenderMode[MAXPLAYERS+1];
 
 void DebugLog(const char[] format, any ...)
 {
-  if (g_cvDebug == null || !g_cvDebug.BoolValue) return;
+  if (!g_bDebugLogReady || g_cvDebug == null || !g_cvDebug.BoolValue) return;
   char message[512]; VFormat(message, sizeof(message), format, 2);
   LogToFileEx(g_sDebugPath, "%s", message);
 }
 
 void MenuLog(const char[] format, any ...)
 {
+  if (!g_bDebugLogReady) return;
   char message[512]; VFormat(message, sizeof(message), format, 2);
   LogToFileEx(g_sDebugPath, "%s", message);
 }
@@ -337,9 +339,28 @@ public void OnPluginStart()
   g_cvHostInterpRatio = AutoExecConfig_CreateConVar("sm_emotes_host_interp_ratio", "2", "cl_interp_ratio objetivo usado solo por sm_emotes_host_interp_auto.", _, true, 0.0, true, 5.0);
   g_cvHostUpdaterate = AutoExecConfig_CreateConVar("sm_emotes_host_updaterate", "20", "cl_updaterate objetivo usado solo por sm_emotes_host_interp_auto.", _, true, 1.0, true, 100.0);
   g_cvHostSmooth = AutoExecConfig_CreateConVar("sm_emotes_host_smooth", "0", "cl_smooth objetivo usado solo por sm_emotes_host_interp_auto.", _, true, 0.0, true, 1.0);
-  BuildPath(Path_SM, g_sDebugPath, sizeof(g_sDebugPath), "scripting/fnemotes/baile_debug.log");
+  char debugDir[PLATFORM_MAX_PATH];
+  BuildPath(Path_SM, debugDir, sizeof(debugDir), "logs");
+  if (!DirExists(debugDir))
+    CreateDirectory(debugDir);
+  BuildPath(Path_SM, g_sDebugPath, sizeof(g_sDebugPath), "logs/dancing_in_motion_debug.log");
   File debugFile = OpenFile(g_sDebugPath, "a");
-  if (debugFile != null) delete debugFile;
+  if (debugFile != null)
+  {
+    delete debugFile;
+    g_bDebugLogReady = true;
+  }
+  else
+  {
+    // Respaldo: escribir directamente en la raíz de SourceMod si no se pudo usar logs/.
+    BuildPath(Path_SM, g_sDebugPath, sizeof(g_sDebugPath), "dancing_in_motion_debug.log");
+    File fallbackLog = OpenFile(g_sDebugPath, "a");
+    if (fallbackLog != null)
+    {
+      delete fallbackLog;
+      g_bDebugLogReady = true;
+    }
+  }
   AutoExecConfig_ExecuteFile();
   HookConVarChange(g_cvGangnamRate, OnGangnamRateChanged);
   HookConVarChange(g_cvMoveMethod, OnMoveMethodChanged);
@@ -366,13 +387,7 @@ public void OnPluginStart()
   
   g_EmoteForward = CreateGlobalForward("fnemotes_OnEmote", ET_Ignore, Param_Cell);
   g_EmoteForward_Pre = CreateGlobalForward("fnemotes_OnEmote_Pre", ET_Event, Param_Cell);
-  File loadLog = OpenFile(g_sDebugPath, "a");
-  if (loadLog != null)
-  {
-    loadLog.WriteLine("Plugin cargado.");
-    delete loadLog;
-  }
-  else LogError("No se pudo abrir el registro de depuración de emotes: %s", g_sDebugPath);
+  MenuLog("Plugin cargado.");
 }
 
 public void OnGangnamRateChanged(ConVar convar, const char[] oldValue, const char[] newValue)
@@ -446,7 +461,7 @@ public void OnClientInterpQueried(QueryCookie cookie, int client, ConVarQueryRes
 
 public void OnPluginEnd()
 {
-  LogToFileEx(g_sDebugPath, "Descargando el plugin.");
+  DebugLog("Descargando el plugin.");
   for (int i = 1; i <= MaxClients; i++) {
     if (IsValidClient(i, false) && g_bClientDancing[i]) {
       StopEmote(i, "fin del plugin");
@@ -511,7 +526,7 @@ public void OnMapEnd()
   {
     if (g_bClientDancing[client]) StopEmote(client, "fin del mapa");
   }
-  LogToFileEx(g_sDebugPath, "Mapa terminado: %s", mapName);
+  DebugLog("Mapa terminado: %s", mapName);
 }
 
 public void OnClientPutInServer(int client)
@@ -708,7 +723,7 @@ Action CreateEmote(int client, const char[] anim1, const char[] anim2, const cha
   char resolvedAnim[64];
   strcopy(requestedAnim, sizeof(requestedAnim), anim1);
   ResolveEmoteAnimation(model, requestedAnim, resolvedAnim, sizeof(resolvedAnim));
-  LogToFileEx(g_sDebugPath, "Secuencia de emote seleccionada: cliente=%d modelo=%s solicitada=%s elegida=%s", client, model, requestedAnim, resolvedAnim);
+  DebugLog("Secuencia de emote seleccionada: cliente=%d modelo=%s solicitada=%s elegida=%s", client, model, requestedAnim, resolvedAnim);
 
   int EmoteEnt = CreateEntityByName("prop_dynamic");
   if (IsValidEntity(EmoteEnt))
@@ -1074,7 +1089,7 @@ public void OnGameFrame()
         g_cvHostInterpAuto.BoolValue ? 1 : 0, g_bHostInterpApplied[client] ? 1 : 0);
       if (g_cvDebug.BoolValue || g_cvDebugSkeleton.BoolValue)
       {
-        LogToFileEx(g_sDebugPath, "Muestra de inclinación: cliente=%d metodo=%d tilt_fix=%d eje=%d escala=%.2f pitch_vista=%.2f yaw_vista=%.2f roll_vista=%.2f abs_jugador=(%.2f %.2f %.2f) local_esqueleto=(%.2f %.2f %.2f) abs_esqueleto=(%.2f %.2f %.2f) angulos_comp=(%.2f %.2f %.2f) prop_attachment_padre=%d intermedio_valido=%d local_inter=(%.2f %.2f %.2f) llamadas_snap_ultimo_segundo=%d llamadas_snap_total=%d pitch_clamp=%d max_view_pitch=%.1f",
+        DebugLog("Muestra de inclinación: cliente=%d metodo=%d tilt_fix=%d eje=%d escala=%.2f pitch_vista=%.2f yaw_vista=%.2f roll_vista=%.2f abs_jugador=(%.2f %.2f %.2f) local_esqueleto=(%.2f %.2f %.2f) abs_esqueleto=(%.2f %.2f %.2f) angulos_comp=(%.2f %.2f %.2f) prop_attachment_padre=%d intermedio_valido=%d local_inter=(%.2f %.2f %.2f) llamadas_snap_ultimo_segundo=%d llamadas_snap_total=%d pitch_clamp=%d max_view_pitch=%.1f",
           client, followMethod, activeTiltFix, g_cvTiltAxis.IntValue, g_cvPitchCompScale.FloatValue, viewAng[0], viewAng[1], viewAng[2], ang[0], ang[1], ang[2],
           skeletonLocal[0], skeletonLocal[1], skeletonLocal[2], skeletonAbs[0], skeletonAbs[1], skeletonAbs[2],
           compAng[0], compAng[1], compAng[2], attachProp, interValid ? 1 : 0, interLocal[0], interLocal[1], interLocal[2],
@@ -1360,7 +1375,7 @@ void LogHudState(int client, const char[] phase)
   int drawViewmodel = HasEntProp(client, Prop_Send, "m_bDrawViewmodel") ? GetEntProp(client, Prop_Send, "m_bDrawViewmodel") : -1;
   float timeExternal = GetEntPropFloat(client, Prop_Send, "m_TimeForceExternalView");
   int observerMode = GetEntProp(client, Prop_Send, "m_iObserverMode");
-  LogToFileEx(g_sDebugPath, "Estado del HUD: fase=%s cliente=%d hideHUD=%d arma_activa=%d(%s) modo_render_arma=%d color_arma=(%d,%d,%d,%d) efectos_arma=%d myWeapons=%d modo_render_jugador=%d color_jugador=(%d,%d,%d,%d) addonBits=%d drawViewmodel=%d tiempoExterno=%.2f modoObservador=%d", phase, client, hideHud, activeWeapon, activeClass, weaponRenderMode, wr, wg, wb, wa, weaponEffects, carriedCount, playerRenderMode, pr, pg, pb, pa, addonBits, drawViewmodel, timeExternal, observerMode);
+  DebugLog("Estado del HUD: fase=%s cliente=%d hideHUD=%d arma_activa=%d(%s) modo_render_arma=%d color_arma=(%d,%d,%d,%d) efectos_arma=%d myWeapons=%d modo_render_jugador=%d color_jugador=(%d,%d,%d,%d) addonBits=%d drawViewmodel=%d tiempoExterno=%.2f modoObservador=%d", phase, client, hideHud, activeWeapon, activeClass, weaponRenderMode, wr, wg, wb, wa, weaponEffects, carriedCount, playerRenderMode, pr, pg, pb, pa, addonBits, drawViewmodel, timeExternal, observerMode);
 }
 
 void WeaponBlock(int client)
@@ -1389,7 +1404,7 @@ void ApplyDanceWeaponDrop(int client)
     }
     if (GetEntProp(client, Prop_Send, "m_bDrawViewmodel") != 0)
       SetEntProp(client, Prop_Send, "m_bDrawViewmodel", 0);
-    LogToFileEx(g_sDebugPath, "ViewModel oculto: cliente=%d guardado=%d actual=%d", client, g_iDanceSavedDrawViewmodel[client], GetEntProp(client, Prop_Send, "m_bDrawViewmodel"));
+    DebugLog("ViewModel oculto: cliente=%d guardado=%d actual=%d", client, g_iDanceSavedDrawViewmodel[client], GetEntProp(client, Prop_Send, "m_bDrawViewmodel"));
   }
 
   DropAllCarriedItems(client);
@@ -1477,18 +1492,18 @@ void DropAllCarriedItems(int client)
     {
       char skippedClass[64];
       GetEdictClassname(weapon, skippedClass, sizeof(skippedClass));
-      LogToFileEx(g_sDebugPath, "Soltado de arma omitido (ya no la lleva): cliente=%d arma=%d clase=%s", client, weapon, skippedClass);
+      DebugLog("Soltado de arma omitido (ya no la lleva): cliente=%d arma=%d clase=%s", client, weapon, skippedClass);
       continue;
     }
     char classname[64];
     GetEdictClassname(weapon, classname, sizeof(classname));
-    LogToFileEx(g_sDebugPath, "Soltado de arma solicitado: cliente=%d arma=%d clase=%s", client, weapon, classname);
+    DebugLog("Soltado de arma solicitado: cliente=%d arma=%d clase=%s", client, weapon, classname);
     SDKHooks_DropWeapon(client, weapon);
     attempted++;
   }
 
   int remaining = CountCarriedItems(client);
-  LogToFileEx(g_sDebugPath, "Resumen de soltado de armas: cliente=%d cvar_ocultar=%d ranuras_armas=%d instantanea=%d intentadas=%d restantes=%d", client, g_cvHideWeapons.IntValue, arraySize, count, attempted, remaining);
+  DebugLog("Resumen de soltado de armas: cliente=%d cvar_ocultar=%d ranuras_armas=%d instantanea=%d intentadas=%d restantes=%d", client, g_cvHideWeapons.IntValue, arraySize, count, attempted, remaining);
 }
 
 void EnforceDanceWeaponDrop(int client)
@@ -1504,7 +1519,7 @@ void EnforceDanceWeaponDrop(int client)
   int remaining = CountCarriedItems(client);
   if (remaining <= 0) return;
   if (GetGameTime() < g_fLastWeaponDropRetry[client] + 0.5) return;
-  LogToFileEx(g_sDebugPath, "Reintento de soltado de armas: cliente=%d restantes=%d", client, remaining);
+  DebugLog("Reintento de soltado de armas: cliente=%d restantes=%d", client, remaining);
   DropAllCarriedItems(client);
 }
 
@@ -1519,7 +1534,7 @@ void RestoreDanceViewmodel(int client)
     SetEntProp(client, Prop_Send, "m_bDrawViewmodel", restoredDraw);
   g_bDanceViewmodelHidden[client] = false;
   g_iDanceSavedDrawViewmodel[client] = 0;
-  LogToFileEx(g_sDebugPath, "ViewModel restaurado: cliente=%d enJuego=%d guardado=%d", client, inGame ? 1 : 0, restoredDraw);
+  DebugLog("ViewModel restaurado: cliente=%d enJuego=%d guardado=%d", client, inGame ? 1 : 0, restoredDraw);
 }
 
 void WeaponUnblock(int client)
@@ -1570,7 +1585,7 @@ bool IsThirdPersonPluginLoaded()
 
 void WarnMissingThirdPerson(int client)
 {
-  LogToFileEx(g_sDebugPath, "Advertencia de cámara: l4d2_thirdperson no está cargado; cliente=%d", client);
+  DebugLog("Advertencia de cámara: l4d2_thirdperson no está cargado; cliente=%d", client);
   if (client > 0 && client <= MaxClients && IsClientInGame(client) && !IsFakeClient(client) && !g_bWarnedNoThirdPerson[client])
   {
     g_bWarnedNoThirdPerson[client] = true;
@@ -1620,7 +1635,7 @@ void StartCamSnapshot(int client)
     any data = (g_iCamQueryGen[client] << 8) | field;
     QueryCookie cookie = QueryClientConVar(client, cvarName, OnClientCamConVarQueried, data);
     if (cookie == QUERYCOOKIE_FAILED)
-      LogToFileEx(g_sDebugPath, "No se pudo iniciar la consulta de cámara: cliente=%d cvar=%s", client, cvarName);
+      DebugLog("No se pudo iniciar la consulta de cámara: cliente=%d cvar=%s", client, cvarName);
     else
       g_iCamQueryPending[client]++;
   }
@@ -1643,7 +1658,7 @@ public void OnClientCamConVarQueried(QueryCookie cookie, int client, ConVarQuery
   if (g_iCamQueryPending[client] == 0)
   {
     g_bCamSnapshotReady[client] = true;
-    LogToFileEx(g_sDebugPath, "Instantánea de cámara completa: cliente=%d gen=%d hombro=%s dist=%s offset=%s altura=%s aimdist=%s idealdist=%s", client, gen, g_sPrevCamCvar[client][CAMCVAR_SHOULDER], g_sPrevCamCvar[client][CAMCVAR_DIST], g_sPrevCamCvar[client][CAMCVAR_OFFSET], g_sPrevCamCvar[client][CAMCVAR_HEIGHT], g_sPrevCamCvar[client][CAMCVAR_AIMDIST], g_sPrevCamCvar[client][CAMCVAR_IDEALDIST]);
+    DebugLog("Instantánea de cámara completa: cliente=%d gen=%d hombro=%s dist=%s offset=%s altura=%s aimdist=%s idealdist=%s", client, gen, g_sPrevCamCvar[client][CAMCVAR_SHOULDER], g_sPrevCamCvar[client][CAMCVAR_DIST], g_sPrevCamCvar[client][CAMCVAR_OFFSET], g_sPrevCamCvar[client][CAMCVAR_HEIGHT], g_sPrevCamCvar[client][CAMCVAR_AIMDIST], g_sPrevCamCvar[client][CAMCVAR_IDEALDIST]);
     if (g_bCamRestoreWhenReady[client])
     {
       g_bCamRestoreWhenReady[client] = false;
@@ -1682,7 +1697,7 @@ void ApplyRestoreClientCamera(int client)
   ClientCommand(client, "firstperson");
   if (wasShoulder) ClientCommand(client, "thirdpersonshoulder");
   ClientCommand(client, "cam_idealdist %s", idealdist);
-  LogToFileEx(g_sDebugPath, "Cámara al hombro restaurada: cliente=%d era_hombro=%d hombro=%s dist=%s offset=%s altura=%s aimdist=%s idealdist=%s", client, wasShoulder ? 1 : 0, shoulder, dist, offset, height, aimdist, idealdist);
+  DebugLog("Cámara al hombro restaurada: cliente=%d era_hombro=%d hombro=%s dist=%s offset=%s altura=%s aimdist=%s idealdist=%s", client, wasShoulder ? 1 : 0, shoulder, dist, offset, height, aimdist, idealdist);
 }
 
 void RestoreClientCamera(int client)
@@ -1702,7 +1717,7 @@ void RestoreClientCamera(int client)
     ClientCommand(client, "firstperson");
     g_bCamRestoreWhenReady[client] = true;
     g_bCamShoulderUsed[client] = false;
-    LogToFileEx(g_sDebugPath, "Restauración de cámara pendiente: cliente=%d consultas_pendientes=%d", client, g_iCamQueryPending[client]);
+    DebugLog("Restauración de cámara pendiente: cliente=%d consultas_pendientes=%d", client, g_iCamQueryPending[client]);
     return;
   }
   ApplyRestoreClientCamera(client);
@@ -1750,7 +1765,7 @@ void ApplyShoulderCamera(int client, CameraMode mode)
   ClientCommand(client, "thirdpersonshoulder");
   g_bCamShoulderUsed[client] = true;
   g_bCamRestoreWhenReady[client] = false;
-  LogToFileEx(g_sDebugPath, "Cámara al hombro aplicada: cliente=%d modo=%d dist=%.2f offset=%.2f altura=%.2f aimdist=%.2f", client, view_as<int>(mode), dist, offset, height, aimdist);
+  DebugLog("Cámara al hombro aplicada: cliente=%d modo=%d dist=%.2f offset=%.2f altura=%.2f aimdist=%.2f", client, view_as<int>(mode), dist, offset, height, aimdist);
 }
 
 void ApplyClientCameraForMode(int client)
@@ -1792,7 +1807,7 @@ void SetCameraMode(int client, CameraMode mode)
     mode = CameraMode_Default;
   }
   g_iCameraMode[client] = mode;
-  LogToFileEx(g_sDebugPath, "Modo de cámara seleccionado: cliente=%d modo=%d bailando=%d", client, view_as<int>(mode), g_bClientDancing[client]);
+  DebugLog("Modo de cámara seleccionado: cliente=%d modo=%d bailando=%d", client, view_as<int>(mode), g_bClientDancing[client]);
   if (g_bClientDancing[client]) SetCam(client);
 }
 
@@ -1849,7 +1864,7 @@ void ResetCam(int client)
   g_fSavedForceExternalView[client] = 0.0;
   g_iSavedHideHud[client] = 0;
   g_iSavedViewEntity[client] = 0;
-  LogToFileEx(g_sDebugPath, "Cámara restablecida: cliente=%d", client);
+  DebugLog("Cámara restablecida: cliente=%d", client);
 }
 
 void ClearClientCameraTracking(int client)
