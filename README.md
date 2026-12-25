@@ -45,18 +45,13 @@ El instalador unificado muestra este aviso en el paso final **Cómo disfrutar de
 │   ├── addons/metamod/ (MetaMod:Source)
 │   ├── addons/metamod.vdf y metamod_x64.vdf
 │   └── cfg/sourcemod/
-├── instalador/
-│   └── dist/
-│       ├── Instalador_DancesInMotion.exe     (Windows)
-│       ├── Instalador_DancesInMotion         (Linux)
-│       ├── Desinstalador_DancesInMotion.exe  (Windows)
-│       └── Desinstalador_DancesInMotion      (Linux)
 ├── README.md
 ├── README_INSTALACION.txt
 └── .gitignore
 ```
 
-> El código fuente de los instaladores es privado y no se sube al repositorio (está excluido en `.gitignore`). Solo se publican los ejecutables ya compilados de `instalador/dist/`.
+> El código y los ejecutables del instalador no se suben al repositorio (la carpeta `instalador/` está excluida en `.gitignore`). Los ejecutables compilados y el paquete de instalación manual se publican en **GitHub Releases**:
+> **https://github.com/T-T-MoY/L4D2_Dance_in_Motion_-Sourcemod-/releases**
 
 ---
 
@@ -73,10 +68,10 @@ El instalador unificado muestra este aviso en el paso final **Cómo disfrutar de
 
 ## Instalación recomendada (instalador unificado)
 
-Ejecuta:
+Descarga desde **GitHub Releases** (`https://github.com/T-T-MoY/L4D2_Dance_in_Motion_-Sourcemod-/releases`):
 
-- **Windows:** `instalador/dist/Instalador_DancesInMotion.exe`
-- **Linux:** `instalador/dist/Instalador_DancesInMotion`
+- **Windows:** `Instalador_DancesInMotion.exe`
+- **Linux:** `Instalador_DancesInMotion`
 
 El programa es un asistente de **5 pantallas** con **Atrás**, **Cancelar**, **Siguiente** y **Finalizar**:
 
@@ -161,8 +156,12 @@ Ejemplo de línea generada en `admins_simple.ini`:
 
 ## Instalación manual (alternativa)
 
+La forma más fácil es descargar **`Instalacion_Manual_DancesInMotion.zip`** desde **GitHub Releases** y extraer su contenido dentro de `left4dead2/`. El paquete incluye SourceMod + MetaMod + Left4DHooks, el plugin, el cfg y los modelos.
+
+También puedes hacerlo desde el repositorio:
+
 1. Copia el contenido de `dependencia_sourcemod/` (carpetas `addons/` y `cfg/`) dentro de `left4dead2/` si todavía no tienes SourceMod, MetaMod y Left4DHooks. Si ya los tienes, basta con copiar `left4dhooks.smx` a `addons/sourcemod/plugins/` junto con su gamedata y data de `dependencia_sourcemod/`.
-2. Copia `addons/` y `cfg/` del plugin dentro de `left4dead2/`.
+2. Copia `plugin/addons/` y `plugin/cfg/` dentro de `left4dead2/`.
 3. Copia el contenido de `emotes_models/` (`models/player/dancing/...`) dentro de `left4dead2/`.
 4. Agrega tu Steam ID en `left4dead2/addons/sourcemod/configs/admins_simple.ini` (si vas a administrar el servidor).
 5. Reinicia el mapa o el servidor.
@@ -189,10 +188,10 @@ Configuración principal: `cfg/sourcemod/dancing_in_motion.cfg`
 
 ### Con el desinstalador único (recomendado)
 
-Ejecuta:
+Descarga desde **GitHub Releases**:
 
-- **Windows:** `instalador/dist/Desinstalador_DancesInMotion.exe`
-- **Linux:** `instalador/dist/Desinstalador_DancesInMotion`
+- **Windows:** `Desinstalador_DancesInMotion.exe`
+- **Linux:** `Desinstalador_DancesInMotion`
 
 El programa:
 

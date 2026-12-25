@@ -23,17 +23,20 @@ Paquete incluido:
 - emotes_models/models/player/dancing/: modelos del plugin (.mdl, .vvd, .dx90.vtx).
   (Los modelos y el paquete de SourceMod tambien van incrustados dentro del instalador.)
 - dependencia_sourcemod/: SourceMod 1.12.0.7207 + MetaMod:Source + Left4DHooks, listo para copiar en left4dead2/.
-- instalador/dist/:
+- GitHub Releases:
   - Instalador_DancesInMotion.exe   (Windows)
   - Instalador_DancesInMotion       (Linux)
   - Desinstalador_DancesInMotion.exe (Windows)
   - Desinstalador_DancesInMotion    (Linux)
+  - Instalacion_Manual_DancesInMotion.zip (instalacion manual completa)
+  https://github.com/T-T-MoY/L4D2_Dance_in_Motion_-Sourcemod-/releases
 
 INSTALACION RECOMENDADA CON EL INSTALADOR UNIFICADO
 ---------------------------------------------------
-Ejecuta:
-- Windows: instalador/dist/Instalador_DancesInMotion.exe
-- Linux (nativo o con Proton): instalador/dist/Instalador_DancesInMotion
+Descarga desde GitHub Releases:
+https://github.com/T-T-MoY/L4D2_Dance_in_Motion_-Sourcemod-/releases
+- Windows: Instalador_DancesInMotion.exe
+- Linux (nativo o con Proton): Instalador_DancesInMotion
 
 El instalador unificado es un asistente de 5 pantallas con botones Atras, Cancelar,
 Siguiente y Finalizar:
@@ -86,9 +89,9 @@ Las copias de seguridad de archivos reemplazados quedan en left4dead2/instalador
 
 DESINSTALADOR UNICO (BORRAR TODO EL MOD)
 ----------------------------------------
-Ejecuta:
-- Windows: instalador/dist/Desinstalador_DancesInMotion.exe
-- Linux: instalador/dist/Desinstalador_DancesInMotion
+Descarga desde GitHub Releases:
+- Windows: Desinstalador_DancesInMotion.exe
+- Linux: Desinstalador_DancesInMotion
 
 El desinstalador:
 1) Detecta o permite seleccionar la carpeta left4dead2.
@@ -127,7 +130,12 @@ Si ademas quieres quitar todo SourceMod/MetaMod/Left4DHooks (afecta a otros plug
 
 INSTALACION MANUAL (ALTERNATIVA)
 --------------------------------
-1. Copia addons y cfg del plugin dentro de la carpeta left4dead2 de la PC.
+Opcion mas facil: descarga Instalacion_Manual_DancesInMotion.zip desde GitHub Releases y
+extrae todo su contenido dentro de la carpeta left4dead2 de la PC. Ya incluye SourceMod +
+MetaMod + Left4DHooks, el plugin, el cfg y los modelos.
+
+Desde el repositorio:
+1. Copia plugin/addons y plugin/cfg dentro de la carpeta left4dead2 de la PC.
 2. Copia el contenido de emotes_models (models/player/dancing/...) dentro de left4dead2.
 3. Si te falta SourceMod/MetaMod/Left4DHooks, copia el contenido de dependencia_sourcemod/
    dentro de left4dead2 (o solo left4dhooks.smx con su gamedata/data si ya tienes SourceMod).
